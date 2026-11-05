@@ -1,0 +1,36 @@
+#!/bin/sh
+# Verity cohort — validate commit message format
+set -e
+
+MSG_FILE=$1
+
+if [ ! -f "$MSG_FILE" ]; then
+  echo "verity: missing commit message file" >&2
+  exit 1
+fi
+
+FIRST_LINE=$(sed -n '1p' "$MSG_FILE")
+SECOND_LINE=$(sed -n '2p' "$MSG_FILE")
+
+if ! printf '%s\n' "$FIRST_LINE" | grep -Eq '^(feat|fix|docs|style|refactor|test|chore)\([^)]+\): .+'; then
+  echo "verity: line 1 must be type(scope): summary" >&2
+  echo "  example: feat(dashboard): add empty state" >&2
+  exit 1
+fi
+
+if [ -n "$SECOND_LINE" ]; then
+  echo "verity: line 2 must be blank" >&2
+  exit 1
+fi
+
+if ! grep -Eq '^Why: .+' "$MSG_FILE"; then
+  echo "verity: message must include a line starting with Why: " >&2
+  exit 1
+fi
+
+if ! grep -Eq '^Skills: .+' "$MSG_FILE"; then
+  echo "verity: message must include a line starting with Skills: " >&2
+  exit 1
+fi
+
+exit 0

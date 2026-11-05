@@ -1,0 +1,1241 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f7f5;
+  --foreground: #111111;
+
+  /*
+   * VERITY DESIGN SYSTEM (FINAL)
+   * Source of truth for all product UI until the user requests a change.
+   * See .cursor/rules/verity-design.mdc
+   */
+  --verity-cream: #f4ede0;
+  --verity-dark: #14213d;
+  --verity-coral: #ff6b5b;
+  --verity-coral-soft: #ff8c7e;
+  --verity-card: #fbf7ee;
+  --verity-card-border: #e3d9c4;
+  --verity-pill: #eae0cb;
+  --verity-muted: #4a5a82;
+  --verity-ink-soft: #2a3858;
+  --verity-text-dim: #c4cce6;
+  --verity-text-soft: #d3d9ea;
+  --verity-mono-label: #b9c4ee;
+  --verity-blue-blob: #3d5afe;
+  --verity-blue-soft: #7b8cde;
+  --verity-max: 1180px;
+
+  /* Shared aliases (student / admin / company lanes) */
+  --verity-bg: var(--verity-cream);
+  --verity-ink: var(--verity-dark);
+  --verity-line: var(--verity-card-border);
+
+  --font-display: var(--font-inter-tight), system-ui, sans-serif;
+  --font-ui: var(--font-inter-tight), system-ui, sans-serif;
+  --font-mono-ui: var(--font-dm-mono), ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+body:has([data-marketing-page]) > header {
+  display: none;
+}
+
+body:has([data-marketing-page]) {
+  background: var(--verity-cream);
+}
+
+.font-display,
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.font-mono-ui {
+  font-family: var(--font-mono-ui);
+}
+
+.verity-page {
+  background: var(--verity-cream);
+  color: var(--verity-dark);
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.verity-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--verity-cream);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  transition: letter-spacing 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.verity-logo-nav {
+  font-size: 24px;
+}
+
+.verity-logo-footer {
+  font-size: 20px;
+}
+
+.verity-logo-word {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  transition: gap 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.verity-logo:hover .verity-logo-word {
+  gap: 0.18em;
+}
+
+.verity-logo:hover {
+  letter-spacing: 0.04em;
+}
+
+.verity-logo-letter,
+.verity-logo-dot {
+  display: inline-block;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), text-shadow 320ms ease;
+}
+
+.verity-logo:hover .verity-logo-letter {
+  text-shadow: 0 0 18px rgba(244, 237, 224, 0.35);
+}
+
+.verity-logo-dot {
+  color: var(--verity-coral);
+}
+
+.verity-logo:hover .verity-logo-dot {
+  transform: scale(1.25);
+  text-shadow:
+    0 0 10px rgba(255, 107, 91, 0.95),
+    0 0 22px rgba(255, 107, 91, 0.55);
+}
+
+.verity-logo-sheen {
+  position: absolute;
+  inset: -20% -40%;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.55) 48%,
+    rgba(255, 107, 91, 0.35) 52%,
+    transparent 65%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.verity-logo-shine .verity-logo-letter,
+.verity-logo-shine .verity-logo-dot {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: verity-logo-letter-in 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(80ms + var(--i, 0) * 55ms);
+}
+
+.verity-logo-shine .verity-logo-sheen {
+  opacity: 1;
+  animation: verity-logo-sheen 1400ms cubic-bezier(0.22, 1, 0.36, 1) 420ms forwards;
+}
+
+.verity-logo-shine .verity-logo-dot {
+  animation:
+    verity-logo-letter-in 720ms cubic-bezier(0.22, 1, 0.36, 1)
+      calc(80ms + var(--i, 0) * 55ms) forwards,
+    verity-logo-dot-glow 1600ms ease-out 700ms forwards;
+}
+
+@keyframes verity-logo-letter-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes verity-logo-sheen {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(130%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes verity-logo-dot-glow {
+  0% {
+    text-shadow: none;
+  }
+  40% {
+    text-shadow:
+      0 0 12px rgba(255, 107, 91, 1),
+      0 0 28px rgba(255, 107, 91, 0.7),
+      0 0 48px rgba(255, 107, 91, 0.35);
+  }
+  100% {
+    text-shadow: 0 0 8px rgba(255, 107, 91, 0.45);
+  }
+}
+
+.verity-mouse-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 80;
+  opacity: 0;
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 107, 91, 0.5) 0%,
+      rgba(255, 107, 91, 0.22) 24%,
+      rgba(255, 107, 91, 0.08) 46%,
+      transparent 70%
+    );
+  filter: blur(10px);
+  transition: opacity 480ms ease;
+  will-change: transform, opacity;
+}
+
+@media (pointer: fine) {
+  .verity-mouse-glow::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255, 107, 91, 0.95);
+    box-shadow:
+      0 0 14px rgba(255, 107, 91, 0.95),
+      0 0 32px rgba(255, 107, 91, 0.5);
+    transform: translate(-50%, -50%);
+  }
+}
+
+.verity-spark-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  overflow: hidden;
+}
+
+.verity-spark-burst {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.verity-spark-flash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 220, 200, 0.95) 0%,
+    rgba(255, 107, 91, 0.75) 35%,
+    transparent 70%
+  );
+  box-shadow: 0 0 24px rgba(255, 107, 91, 0.8);
+  transform: translate(-50%, -50%) scale(0.4);
+  animation: verity-spark-flash 420ms ease-out forwards;
+}
+
+.verity-spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    #ffe0d8 0%,
+    var(--verity-coral) 55%,
+    rgba(255, 107, 91, 0.15) 100%
+  );
+  box-shadow: 0 0 8px rgba(255, 107, 91, 0.85);
+  transform: translate(-50%, -50%) rotate(var(--sr, 0deg));
+  animation: verity-spark-fly var(--sd, 600ms) cubic-bezier(0.12, 0.7, 0.2, 1) forwards;
+}
+
+.verity-spark.is-dot {
+  border-radius: 50%;
+  width: 4px !important;
+  height: 4px !important;
+  background: #ff8c7e;
+}
+
+@keyframes verity-spark-fly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--sr, 0deg)) scale(1);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy)))
+      rotate(calc(var(--sr, 0deg) + 40deg)) scale(0.2);
+  }
+}
+
+@keyframes verity-spark-flash {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+}
+
+.verity-w {
+  width: 100%;
+  max-width: var(--verity-max);
+  margin-inline: auto;
+  padding-inline: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.verity-h {
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  margin: 0;
+  line-height: 1.04;
+}
+
+.verity-dark {
+  background: var(--verity-dark);
+  color: var(--verity-cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.verity-stripes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0 1.5px,
+    transparent 1.5px 18px
+  );
+  background-size: 18px 100%;
+  opacity: 0.85;
+}
+
+.verity-stripes::before,
+.verity-stripes::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Softer secondary lattice drifting the other way */
+.verity-stripes::before {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.028) 0 1px,
+    transparent 1px 28px
+  );
+  background-size: 28px 100%;
+  opacity: 0.7;
+  mix-blend-mode: soft-light;
+}
+
+/* Soft light sweep — premium catch-light across the lines */
+.verity-stripes::after {
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    transparent 42%,
+    rgba(255, 255, 255, 0.07) 48%,
+    rgba(255, 200, 180, 0.05) 50%,
+    rgba(255, 255, 255, 0.06) 52%,
+    transparent 58%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  mix-blend-mode: soft-light;
+}
+
+.verity-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.verity-blob-float-a {
+  animation: verity-float-a 14s ease-in-out infinite;
+}
+
+.verity-blob-float-b {
+  animation: verity-float-b 18s ease-in-out infinite;
+}
+
+.verity-blob-float-c {
+  animation: verity-float-c 16s ease-in-out infinite;
+}
+
+.verity-stripes-drift {
+  animation:
+    verity-stripes-drift 48s linear infinite,
+    verity-stripes-breathe 10s ease-in-out infinite;
+}
+
+.verity-stripes-drift::before {
+  animation: verity-stripes-drift-rev 64s linear infinite;
+}
+
+.verity-stripes-drift::after {
+  animation: verity-stripes-sweep 14s ease-in-out infinite;
+}
+
+.verity-glass {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 22px;
+  transition: border-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 420ms ease;
+}
+
+.verity-hero-card:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  transform: translateY(-3px);
+}
+
+.verity-btn {
+  display: inline-block;
+  padding: 15px 28px;
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: opacity 280ms ease, transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms ease, background-color 360ms ease, border-color 360ms ease;
+}
+
+.verity-btn:hover {
+  opacity: 1;
+  transform: translateY(-1.5px);
+}
+
+.verity-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.verity-btn:focus-visible {
+  outline: 2px solid var(--verity-coral);
+  outline-offset: 3px;
+}
+
+.verity-btn-coral:hover {
+  box-shadow: 0 12px 32px rgba(255, 107, 91, 0.45);
+}
+
+.verity-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.verity-btn-line:hover {
+  background: var(--verity-dark);
+  color: var(--verity-cream);
+}
+
+.verity-btn-coral {
+  background: var(--verity-coral);
+  color: var(--verity-dark);
+}
+
+.verity-btn-glass {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--verity-cream);
+}
+
+.verity-btn-line {
+  border: 1.5px solid var(--verity-dark);
+  color: var(--verity-dark);
+  background: transparent;
+}
+
+.verity-light {
+  background: var(--verity-card);
+  border: 1px solid var(--verity-card-border);
+  border-radius: 22px;
+  padding: 30px;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 420ms ease,
+    border-color 360ms ease;
+}
+
+.verity-card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(20, 33, 61, 0.1);
+  border-color: #d2c6ab;
+}
+
+.verity-card-dark {
+  border-radius: 22px;
+  border: none;
+  background: var(--verity-dark);
+  padding: 30px;
+  color: var(--verity-cream);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 420ms ease;
+}
+
+.verity-card-dark:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 48px rgba(20, 33, 61, 0.3);
+}
+
+.verity-pill {
+  display: inline-block;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: var(--verity-pill);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.verity-pill-dark {
+  display: inline-block;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.verity-tag {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--verity-muted);
+}
+
+.verity-tag-coral {
+  color: var(--verity-coral-soft);
+}
+
+.verity-g4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.verity-g3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.verity-two {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.verity-opportunity-card {
+  min-height: 100%;
+}
+
+.verity-opp-avatar {
+  display: inline-flex;
+  height: 36px;
+  width: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 107, 91, 0.2);
+  border: 1px solid rgba(255, 107, 91, 0.45);
+  color: var(--verity-cream);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.verity-opp-row.is-hot .verity-opp-avatar {
+  background: rgba(255, 107, 91, 0.4);
+  box-shadow: 0 0 16px rgba(255, 107, 91, 0.35);
+}
+
+.verity-feed-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 14px;
+  transition: background-color 220ms ease, transform 220ms ease;
+}
+
+.verity-feed-row-live {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.verity-feed-row-live.is-in {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1), background-color 320ms ease;
+}
+
+.verity-feed-row-live.is-hot {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.verity-rank-row {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+
+.verity-rank-row.is-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.verity-score-chip {
+  background: var(--verity-coral);
+  color: var(--verity-dark);
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 3px 12px;
+}
+
+.verity-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.verity-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.verity-hero-enter {
+  opacity: 0;
+  animation: verity-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.verity-hero-enter-delay {
+  opacity: 0;
+  animation: verity-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) 160ms forwards;
+}
+
+.verity-hero-enter-late {
+  opacity: 0;
+  animation: verity-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) 300ms forwards;
+}
+
+.verity-nav-enter {
+  opacity: 0;
+  animation: verity-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.verity-score-panel {
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 420ms ease, border-color 360ms ease;
+}
+
+.verity-score-panel.is-hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24);
+}
+
+.verity-bar-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.verity-score-panel.is-hover .verity-bar-track {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.verity-bar-fill {
+  position: relative;
+  overflow: hidden;
+  width: 0;
+  min-width: 0;
+}
+
+.verity-bar-fill.is-cream {
+  background: linear-gradient(90deg, #e8e2d4 0%, var(--verity-cream) 55%, #fff 100%);
+  box-shadow: 0 0 12px rgba(244, 237, 224, 0.35);
+}
+
+.verity-bar-fill.is-coral {
+  background: linear-gradient(90deg, #ff8c7e 0%, var(--verity-coral) 55%, #ffb4aa 100%);
+  box-shadow: 0 0 14px rgba(255, 107, 91, 0.45);
+}
+
+.verity-bar-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 48%,
+    transparent 66%
+  );
+  transform: translateX(-120%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.verity-score-panel.is-hover .verity-bar-sheen {
+  opacity: 1;
+  animation: verity-bar-sheen 1.1s ease-in-out infinite;
+}
+
+.verity-score-panel.is-hover .verity-metric-row:nth-child(2) .verity-bar-sheen {
+  animation-delay: 0.12s;
+}
+
+.verity-score-panel.is-hover .verity-metric-row:nth-child(3) .verity-bar-sheen {
+  animation-delay: 0.24s;
+}
+
+.verity-score-live {
+  transition: text-shadow 220ms ease;
+}
+
+.verity-score-panel.is-hover .verity-score-live {
+  text-shadow: 0 0 28px rgba(255, 107, 91, 0.35);
+}
+
+@keyframes verity-bar-sheen {
+  0% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+.verity-pulse-soft {
+  animation: verity-pulse 2.4s ease-in-out infinite;
+}
+
+/* Reusable cohort project brief — use for every cohort detail page */
+.verity-brief {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--verity-card-border);
+  background:
+    linear-gradient(180deg, #fffdf8 0%, var(--verity-card) 48%, #f7f0e4 100%);
+  box-shadow:
+    0 18px 48px rgba(20, 33, 61, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 420ms ease, border-color 360ms ease;
+}
+
+.verity-brief:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 107, 91, 0.35);
+  box-shadow:
+    0 28px 60px rgba(20, 33, 61, 0.12),
+    0 0 0 1px rgba(255, 107, 91, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.85) inset;
+}
+
+.verity-brief-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    var(--verity-coral) 0%,
+    #ff8c7e 55%,
+    rgba(255, 107, 91, 0.35) 100%
+  );
+  transform: scaleY(0.35);
+  transform-origin: top;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.verity-brief:hover .verity-brief-accent {
+  transform: scaleY(1);
+}
+
+.verity-brief-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 60%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.verity-brief:hover .verity-brief-sheen {
+  opacity: 1;
+  animation: verity-brief-sheen 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.verity-brief-inner {
+  position: relative;
+  z-index: 1;
+  padding: 2rem 2rem 2rem 2.15rem;
+}
+
+@media (min-width: 640px) {
+  .verity-brief-inner {
+    padding: 2.5rem 2.5rem 2.5rem 2.65rem;
+  }
+}
+
+.verity-brief-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--verity-muted);
+}
+
+.verity-brief-label-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--verity-coral);
+  box-shadow: 0 0 0 3px rgba(255, 107, 91, 0.18);
+  animation: verity-pulse 2.4s ease-in-out infinite;
+}
+
+.verity-brief-label-late {
+  margin-top: 2.5rem;
+}
+
+.verity-brief-copy {
+  margin: 1.15rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--verity-ink-soft);
+}
+
+.verity-brief-list {
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.verity-brief-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 0.7rem 0.85rem;
+  border-radius: 14px;
+  color: var(--verity-ink-soft);
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid transparent;
+  transition: background-color 320ms ease, border-color 320ms ease,
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.verity-brief-item:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 107, 91, 0.22);
+  transform: translateX(4px);
+}
+
+.verity-brief-num {
+  flex-shrink: 0;
+  color: var(--verity-coral);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.verity-brief-note {
+  margin: 2rem 0 0;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  background: rgba(234, 224, 203, 0.7);
+  border-left: 3px solid var(--verity-coral);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--verity-muted);
+}
+
+.verity-meta-card {
+  position: relative;
+}
+
+.verity-reveal.is-visible .verity-brief-item {
+  animation: verity-brief-item-in 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(180ms + var(--i, 0) * 90ms);
+}
+
+@keyframes verity-brief-sheen {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes verity-brief-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.verity-step {
+  position: relative;
+  padding-top: 20px;
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+}
+
+.verity-step:hover {
+  transform: translateY(-2px);
+}
+
+.verity-step-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  display: block;
+  overflow: hidden;
+  background: var(--verity-dark);
+  border-radius: 999px;
+}
+
+.verity-step-rule-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--verity-coral);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.verity-step:hover .verity-step-rule-fill {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verity-step-rule-fill {
+    transition: none;
+  }
+
+  .verity-step:hover .verity-step-rule-fill {
+    transform: scaleX(1);
+  }
+}
+
+.verity-nav-pill a {
+  position: relative;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.verity-nav-pill a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--verity-coral);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+
+.verity-nav-pill a:hover::after {
+  transform: scaleX(1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-padding-top: 12px;
+  }
+}
+
+@keyframes verity-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes verity-float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, 36px, 0) scale(1.06);
+  }
+}
+
+@keyframes verity-float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(34px, 24px, 0) scale(1.08);
+  }
+}
+
+@keyframes verity-float-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-18px, -30px, 0);
+  }
+}
+
+@keyframes verity-stripes-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 18px 0;
+  }
+}
+
+@keyframes verity-stripes-drift-rev {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -28px 0;
+  }
+}
+
+@keyframes verity-stripes-sweep {
+  0%,
+  12% {
+    background-position: 120% 0;
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  55% {
+    background-position: -20% 0;
+    opacity: 0.85;
+  }
+  70%,
+  100% {
+    background-position: -40% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes verity-stripes-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes verity-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@media (max-width: 860px) {
+  .verity-g4,
+  .verity-g3,
+  .verity-two {
+    grid-template-columns: 1fr;
+  }
+
+  .verity-two {
+    gap: 36px;
+  }
+
+  .verity-nav-link {
+    display: none;
+  }
+
+  .verity-hero-title {
+    font-size: 48px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .verity-mouse-glow,
+  .verity-spark-layer {
+    display: none !important;
+  }
+
+  .verity-logo-shine .verity-logo-letter,
+  .verity-logo-shine .verity-logo-dot,
+  .verity-logo-shine .verity-logo-sheen {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .verity-logo:hover .verity-logo-word {
+    gap: 0 !important;
+  }
+
+  .verity-blob-float-a,
+  .verity-blob-float-b,
+  .verity-blob-float-c,
+  .verity-stripes-drift,
+  .verity-stripes-drift::before,
+  .verity-stripes-drift::after,
+  .verity-pulse-soft,
+  .verity-hero-enter,
+  .verity-hero-enter-delay,
+  .verity-hero-enter-late,
+  .verity-nav-enter {
+    animation: none !important;
+  }
+
+  .verity-reveal,
+  .verity-feed-row-live,
+  .verity-rank-row,
+  .verity-hero-enter,
+  .verity-hero-enter-delay,
+  .verity-hero-enter-late,
+  .verity-nav-enter {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .verity-bar-sheen {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .verity-score-panel.is-hover {
+    transform: none !important;
+  }
+
+  .verity-brief:hover,
+  .verity-brief-accent,
+  .verity-brief-sheen,
+  .verity-brief-item {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .verity-btn,
+  .verity-light,
+  .verity-card-dark,
+  .verity-glass,
+  .verity-step,
+  .verity-score-panel,
+  .verity-brief {
+    transition: none !important;
+  }
+}

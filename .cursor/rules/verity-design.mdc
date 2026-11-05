@@ -1,0 +1,62 @@
+---
+description: Final Verity UI design system — use for all new features until the user changes it
+alwaysApply: true
+---
+
+# Verity design system (final)
+
+Do **not** invent a new visual language for student, admin, company, or future features. Match the marketing / Figma Verity look until the user explicitly asks to change it.
+
+## Source of truth
+
+- Tokens + shared utilities: `app/globals.css` (`:root` Verity variables and `.verity-*` classes)
+- Fonts: `Inter Tight` (UI/display) + `DM Mono` (labels/scores) via `next/font` in `app/layout.tsx`
+- Reference UI: `/` and `/cohorts/demo` under `components/landing/`
+
+## Palette (lock these)
+
+| Token | Value | Use |
+|---|---|---|
+| `--verity-cream` | `#F4EDE0` | Page / light surfaces |
+| `--verity-dark` | `#14213D` | Hero, dark sections, primary ink |
+| `--verity-coral` | `#FF6B5B` | CTAs, accents, active states |
+| `--verity-coral-soft` | `#FF8C7E` | Soft coral text / highlights |
+| `--verity-card` | `#FBF7EE` | Cards on cream |
+| `--verity-card-border` | `#E3D9C4` | Light borders |
+| `--verity-pill` | `#EAE0CB` | Light pills/tags |
+| `--verity-muted` | `#4A5A82` | Secondary text on cream |
+| `--verity-text-dim` / `--verity-text-soft` | `#C4CCE6` / `#D3D9EA` | Secondary text on dark |
+
+Aliases: `--verity-bg` → cream, `--verity-ink` → dark, `--verity-line` → card border.
+
+## Layout & type
+
+- Max content width ~`1180px` (`.verity-w` / `--verity-max`)
+- Light headlines: weight ~300, tight tracking (`.verity-h`)
+- Uppercase micro-labels with letter-spacing (`.verity-tag`)
+- Rounded pills for CTAs and tags (`.verity-btn`, `.verity-pill`)
+- Glass panels on dark (`.verity-glass`)
+- Light cards (`.verity-light`) with optional hover lift (`.verity-card-lift`)
+
+## Motion (keep premium, not loud)
+
+Reuse existing patterns; don’t add animation libraries unless asked.
+
+- Scroll reveal: `.verity-reveal` + `components/landing/Reveal.tsx`
+- Soft hovers: lift 2–4px, longer easings (`cubic-bezier(0.16, 1, 0.3, 1)`)
+- Dark sections: blobs + `.verity-stripes-drift` (subtle)
+- Cursor glow / sparks: marketing only unless product asks for them
+- Always respect `prefers-reduced-motion`
+
+## Do
+
+- Reuse CSS variables and `.verity-*` utilities before inventing new ones
+- Extend tokens in `globals.css` if a new shared need appears
+- Keep Bot lane file ownership (landing vs student vs admin/company)
+
+## Don’t
+
+- Don’t switch to purple/indigo AI defaults, flat zinc-only dashboards, or unrelated design systems
+- Don’t `@import` Google Fonts in CSS (use `next/font` only)
+- Don’t add Framer Motion / extra UI kits without asking
+- Don’t redesign the brand palette without an explicit user request

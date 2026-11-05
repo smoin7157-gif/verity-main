@@ -1,0 +1,22 @@
+---
+description: Verity cohort commit message format (required by git hooks)
+alwaysApply: true
+---
+
+# Verity commit format
+
+Every commit message **must** pass `.githooks/commit-msg`:
+
+```
+type(scope): short summary
+
+Why: One or more sentences explaining the change.
+Skills: Comma-separated skills practiced (match cohort skills when possible).
+```
+
+- **type**: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, or `chore`
+- **scope**: short area name, e.g. `dashboard`, `api`, `hooks`
+- Line 2 must be **blank**
+- `Why:` and `Skills:` lines are required
+
+After commit, `.githooks/post-commit` POSTs the commit to Verity (`VERITY_URL`, `git config verity.token`). Fix hook errors before pushing.

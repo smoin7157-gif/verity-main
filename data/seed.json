@@ -1,0 +1,136 @@
+{
+  "users": [
+    { "id": "user-admin-1", "name": "Alex Rivera", "email": "alex@verity.demo", "role": "admin" },
+    { "id": "user-company-1", "name": "Jordan Lee", "email": "jordan@northpeak.io", "role": "company" },
+    { "id": "user-student-1", "name": "Maya Chen", "email": "maya@student.demo", "role": "student", "githubUsername": "mayac" },
+    { "id": "user-student-2", "name": "Sam Okonkwo", "email": "sam@student.demo", "role": "student", "githubUsername": "samok" },
+    { "id": "user-student-3", "name": "Priya Nair", "email": "priya@student.demo", "role": "student", "githubUsername": "priyan" },
+    { "id": "user-student-4", "name": "Leo Martinez", "email": "leo@student.demo", "role": "student", "githubUsername": "leomtz" },
+    { "id": "user-student-5", "name": "Aisha Khan", "email": "aisha@student.demo", "role": "student", "githubUsername": "aishak" },
+    { "id": "user-student-6", "name": "Noah Fischer", "email": "noah@student.demo", "role": "student", "githubUsername": "noahf" },
+    { "id": "user-student-7", "name": "Elena Volkov", "email": "elena@student.demo", "role": "student", "githubUsername": "elenav" },
+    { "id": "user-student-8", "name": "Chris Park", "email": "chris@student.demo", "role": "student", "githubUsername": "chrisp" }
+  ],
+  "companies": [
+    {
+      "id": "company-northpeak",
+      "name": "Northpeak",
+      "tagline": "Analytics for climate-ready supply chains",
+      "website": "https://northpeak.example"
+    }
+  ],
+  "cohorts": [
+    {
+      "id": "cohort-demo",
+      "slug": "demo",
+      "companyId": "company-northpeak",
+      "title": "Founding Frontend Engineer",
+      "brief": "Build a responsive dashboard shell that surfaces cohort progress, submission status, and reviewer notes using the provided API mocks. Focus on clarity, accessibility, and thoughtful empty states.",
+      "skills": ["React", "TypeScript", "Tailwind CSS", "Next.js", "Accessibility"],
+      "deadline": "2026-11-20T23:59:59.000Z",
+      "capacity": 30
+    }
+  ],
+  "enrollments": [
+    { "id": "enroll-1", "cohortId": "cohort-demo", "studentId": "user-student-1", "joinedAt": "2026-10-28T10:00:00.000Z" },
+    { "id": "enroll-2", "cohortId": "cohort-demo", "studentId": "user-student-2", "joinedAt": "2026-10-28T11:00:00.000Z" },
+    { "id": "enroll-3", "cohortId": "cohort-demo", "studentId": "user-student-3", "joinedAt": "2026-10-29T09:00:00.000Z" },
+    { "id": "enroll-4", "cohortId": "cohort-demo", "studentId": "user-student-4", "joinedAt": "2026-10-29T12:00:00.000Z" },
+    { "id": "enroll-5", "cohortId": "cohort-demo", "studentId": "user-student-5", "joinedAt": "2026-10-30T08:00:00.000Z" },
+    { "id": "enroll-6", "cohortId": "cohort-demo", "studentId": "user-student-6", "joinedAt": "2026-10-30T14:00:00.000Z" },
+    { "id": "enroll-7", "cohortId": "cohort-demo", "studentId": "user-student-7", "joinedAt": "2026-10-31T10:00:00.000Z" },
+    { "id": "enroll-8", "cohortId": "cohort-demo", "studentId": "user-student-8", "joinedAt": "2026-10-31T16:00:00.000Z" }
+  ],
+  "progressLogs": [
+    { "id": "log-1", "enrollmentId": "enroll-1", "date": "2026-11-01", "summary": "Scaffolded layout and nav; wired seed reader.", "hours": 3 },
+    { "id": "log-2", "enrollmentId": "enroll-1", "date": "2026-11-02", "summary": "Built dashboard grid and loading skeletons.", "hours": 4 },
+    { "id": "log-3", "enrollmentId": "enroll-2", "date": "2026-11-01", "summary": "Mapped cohort types; started table component.", "hours": 2.5 },
+    { "id": "log-4", "enrollmentId": "enroll-3", "date": "2026-11-02", "summary": "Accessibility pass on focus states.", "hours": 3 },
+    { "id": "log-5", "enrollmentId": "enroll-4", "date": "2026-11-03", "summary": "Hooked mock API for submissions list.", "hours": 5 },
+    { "id": "log-6", "enrollmentId": "enroll-5", "date": "2026-11-01", "summary": "Explored chart library options (not added).", "hours": 1.5 }
+  ],
+  "commits": [
+    { "id": "commit-1", "studentId": "user-student-1", "cohortId": "cohort-demo", "sha": "a1b2c3d", "message": "feat: dashboard shell", "repo": "mayac/northpeak-dashboard", "committedAt": "2026-11-02T18:30:00.000Z" },
+    { "id": "commit-2", "studentId": "user-student-1", "cohortId": "cohort-demo", "sha": "e4f5g6h", "message": "fix: responsive sidebar", "repo": "mayac/northpeak-dashboard", "committedAt": "2026-11-03T09:15:00.000Z" },
+    { "id": "commit-3", "studentId": "user-student-2", "cohortId": "cohort-demo", "sha": "i7j8k9l", "message": "chore: seed types", "repo": "samok/verity-ui", "committedAt": "2026-11-01T20:00:00.000Z" },
+    { "id": "commit-4", "studentId": "user-student-3", "cohortId": "cohort-demo", "sha": "m0n1o2p", "message": "a11y: focus ring tokens", "repo": "priyan/np-fe", "committedAt": "2026-11-02T14:45:00.000Z" },
+    { "id": "commit-5", "studentId": "user-student-4", "cohortId": "cohort-demo", "sha": "q3r4s5t", "message": "feat: submissions table", "repo": "leomtz/cohort-demo", "committedAt": "2026-11-03T11:20:00.000Z" },
+    { "id": "commit-6", "studentId": "user-student-5", "cohortId": "cohort-demo", "sha": "u6v7w8x", "message": "docs: readme setup", "repo": "aishak/demo-app", "committedAt": "2026-11-01T16:00:00.000Z" }
+  ],
+  "submissions": [
+    {
+      "id": "sub-1",
+      "enrollmentId": "enroll-1",
+      "demoUrl": "https://demo.verity.example/maya",
+      "repoUrl": "https://github.com/mayac/northpeak-dashboard",
+      "notes": "Dashboard with empty states and keyboard nav.",
+      "submittedAt": "2026-11-03T22:00:00.000Z"
+    },
+    {
+      "id": "sub-2",
+      "enrollmentId": "enroll-3",
+      "demoUrl": "https://demo.verity.example/priya",
+      "repoUrl": "https://github.com/priyan/np-fe",
+      "notes": "Strong a11y; minor mobile polish pending.",
+      "submittedAt": "2026-11-03T21:30:00.000Z"
+    },
+    {
+      "id": "sub-3",
+      "enrollmentId": "enroll-4",
+      "demoUrl": "https://demo.verity.example/leo",
+      "repoUrl": "https://github.com/leomtz/cohort-demo",
+      "notes": "Fast iteration; submissions view is clear.",
+      "submittedAt": "2026-11-04T08:00:00.000Z"
+    },
+    {
+      "id": "sub-4",
+      "enrollmentId": "enroll-2",
+      "demoUrl": "https://demo.verity.example/sam",
+      "repoUrl": "https://github.com/samok/verity-ui",
+      "notes": "Solid structure; needs tighter visual hierarchy.",
+      "submittedAt": "2026-11-04T09:45:00.000Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "submissionId": "sub-1",
+      "reviewerId": "user-admin-1",
+      "rank": 1,
+      "score": 92,
+      "notes": "Excellent UX judgment and clean component boundaries.",
+      "shortlisted": true,
+      "reviewedAt": "2026-11-04T10:00:00.000Z"
+    },
+    {
+      "id": "review-2",
+      "submissionId": "sub-2",
+      "reviewerId": "user-admin-1",
+      "rank": 2,
+      "score": 88,
+      "notes": "Accessibility details stand out; demo is polished.",
+      "shortlisted": true,
+      "reviewedAt": "2026-11-04T10:15:00.000Z"
+    },
+    {
+      "id": "review-3",
+      "submissionId": "sub-3",
+      "reviewerId": "user-admin-1",
+      "rank": 3,
+      "score": 84,
+      "notes": "Clear data presentation; good velocity.",
+      "shortlisted": true,
+      "reviewedAt": "2026-11-04T10:30:00.000Z"
+    },
+    {
+      "id": "review-4",
+      "submissionId": "sub-4",
+      "reviewerId": "user-admin-1",
+      "rank": 4,
+      "score": 79,
+      "notes": "Promising foundation; recommend for final round.",
+      "shortlisted": true,
+      "reviewedAt": "2026-11-04T10:45:00.000Z"
+    }
+  ]
+}

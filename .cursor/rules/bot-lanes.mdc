@@ -1,0 +1,18 @@
+---
+description: Verity bot lanes so each chat edits only its own pages
+alwaysApply: true
+---
+
+# Verity bot lanes
+
+Do not build until the ask chat says to start. Read your chat title and do only that lane.
+
+- **Bot D** — Platform / scaffold. Next.js + Tailwind, layout, `data/seed.json`, empty routes: `/` `/cohorts/demo` `/s` `/s/log` `/s/submit` `/admin` `/c`. Also owns `app/api/**`, `lib/db/**`, Postgres/Drizzle, enrollment tokens, commit ingestion. No student/admin/company UI features in other bots’ lanes.
+- **Bot A** — Landing only, after scaffold. `/` and `/cohorts/demo`, plus `components/landing/`.
+- **Bot B** — Student only, after scaffold. `/s` `/s/log` `/s/submit`, plus `components/student/`.
+- **Bot C** — Admin and company only, after scaffold. `/admin` and `/c`, plus `components/admin/` and `components/company/`.
+- **ask** — Assign work only. Do not edit the app.
+
+Stay inside your lane. Do not edit another bot’s routes, components, `package.json`, or `data/seed.json`. Rank on reviewed quality, not commit counts. Add no libraries.
+
+**Design:** Follow `.cursor/rules/verity-design.mdc` and tokens in `app/globals.css` for every new UI. Do not invent a new look until the user asks.
